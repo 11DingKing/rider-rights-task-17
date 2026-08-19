@@ -98,7 +98,7 @@ func (w *Writer) rotateIfNeeded(basePath string) string {
 		return basePath
 	}
 	for i := 1; ; i++ {
-		candidate := fmt.Sprintf("%s_%03d", basePath, i)
+		candidate := rotatedShardPath(basePath, i)
 		candInfo, err := os.Stat(candidate)
 		if err != nil {
 			return candidate

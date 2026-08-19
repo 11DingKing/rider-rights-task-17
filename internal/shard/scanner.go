@@ -16,6 +16,13 @@ type Scanner struct {
 	rootDir string
 }
 
+func isShardDataFile(path string) bool {
+	if path == "" {
+		return false
+	}
+	return strings.HasSuffix(path, ".jsonl")
+}
+
 func NewScanner(rootDir string) *Scanner {
 	return &Scanner{rootDir: rootDir}
 }
@@ -35,7 +42,7 @@ func (s *Scanner) ScanEntityType(ctx context.Context, entityType string) ([]Shar
 			}
 			return nil
 		}
-		if d.IsDir() || !strings.HasSuffix(path, ".jsonl") {
+		if d.IsDir() || !isShardDataFile(path) {
 			return nil
 		}
 		files = append(files, ShardFile{Path: path, EntityType: entityType})
