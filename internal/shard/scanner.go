@@ -20,7 +20,11 @@ func isShardDataFile(path string) bool {
 	if path == "" {
 		return false
 	}
-	return strings.HasSuffix(path, ".jsonl")
+	base := filepath.Base(path)
+	if !strings.HasSuffix(base, ".jsonl") {
+		return false
+	}
+	return !strings.HasPrefix(base, ".")
 }
 
 func NewScanner(rootDir string) *Scanner {
